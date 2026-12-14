@@ -53,5 +53,5 @@ form.addEventListener("submit", (event) => {
   const body = encodeURIComponent(
     `Name: ${data.get("name")}\nOrganization: ${data.get("organization")}\nEmail: ${data.get("email")}\n\nRequirements:\n${data.get("message")}`
   );
-  window.location.href = `mailto:hello@shmoopcorp.com?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:Shmoopcorp@gmail.com?subject=${subject}&body=${body}`;
 });
