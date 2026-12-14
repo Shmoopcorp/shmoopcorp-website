@@ -21,6 +21,10 @@ menuButton.addEventListener("click", () => {
 
 menuLinks.forEach((link) => link.addEventListener("click", closeMenu));
 
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.classList.contains("open")) closeMenu();
+});
+
 window.addEventListener("scroll", () => {
   header.classList.toggle("scrolled", window.scrollY > 40);
 }, { passive: true });
@@ -29,6 +33,17 @@ contactButton.addEventListener("click", () => dialog.showModal());
 dialogClose.addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
+});
+
+document.querySelectorAll("[data-capability-button]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const article = button.closest(".capability");
+    const detail = article.querySelector(".capability-detail");
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+
+    button.setAttribute("aria-expanded", String(!isOpen));
+    detail.hidden = isOpen;
+  });
 });
 
 form.addEventListener("submit", (event) => {

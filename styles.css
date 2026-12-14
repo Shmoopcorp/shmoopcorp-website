@@ -297,6 +297,18 @@ em { font-family: Georgia, serif; font-weight: 400; }
   transition: 0.25s;
 }
 .capability button:hover { background: var(--ink); color: var(--paper); transform: rotate(45deg); }
+.capability button[aria-expanded="true"] { background: var(--ink); color: var(--paper); transform: rotate(45deg); }
+.capability-detail {
+  grid-column: 2 / -1;
+  max-width: 760px;
+  border-left: 1px solid var(--ink);
+  margin: -15px 0 32px;
+  padding: 4px 0 4px 20px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.capability-detail p { max-width: 760px; }
+.capability-detail[hidden] { display: none; }
 
 .approach {
   background: var(--ink);
@@ -432,6 +444,7 @@ footer > div:first-child > p { font: 10px var(--mono); }
   .heading-copy { justify-self: start; }
   .capability { grid-template-columns: 42px 1fr 42px; min-height: 150px; }
   .capability p { grid-column: 2 / -1; padding: 0 42px 24px 0; }
+  .capability-detail { grid-column: 2 / -1; margin: -10px 0 28px; }
   .capability h3 { font-size: 21px; }
   .capability button { grid-column: 3; grid-row: 1; width: 38px; height: 38px; }
   .approach { grid-template-columns: 1fr; padding: 70px 18px 80px; }
