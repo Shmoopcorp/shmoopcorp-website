@@ -35,6 +35,13 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 
+document.querySelectorAll("[data-camera]").forEach((camera) => {
+  camera.addEventListener("click", () => {
+    const isActive = camera.classList.toggle("active");
+    camera.setAttribute("aria-pressed", String(isActive));
+  });
+});
+
 document.querySelectorAll("[data-capability-button]").forEach((button) => {
   button.addEventListener("click", () => {
     const article = button.closest(".capability");
